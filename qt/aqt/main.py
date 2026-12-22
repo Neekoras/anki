@@ -588,7 +588,8 @@ class AnkiQt(QMainWindow):
 
     def _checkForUnclosedWidgets(self) -> None:
         for w in self.app.topLevelWidgets():
-            if w.isVisible():
+            # Closing a window can delete other widgets in this snapshot.
+            if not sip.isdeleted(w) and w.isVisible():
                 # windows with this property are safe to close immediately
                 if getattr(w, "silentlyClose", None):
                     w.close()
